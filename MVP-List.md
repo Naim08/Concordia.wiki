@@ -25,7 +25,7 @@ Features are: chat/messaging application similar to Discord, with functionalitie
 **5. Media Management:**
    - Upload files and media.
    - Generate unique keys for each media blob.
-   - Create and manage media variants (e.g., resized or compressed versions of images).
+   - Create and manage media variants (e.g., resized or compressed versions of images) 
 
 **6. Friendships:**
    - Send and receive friend requests.
