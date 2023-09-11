@@ -4,4 +4,4 @@ Welcome to the DiscordClone wiki!
 * [Schema](https://github.com/Naim08/DiscordClone/wiki/Schema) 
 * [Backend Routes](https://github.com/Naim08/DiscordClone/wiki/Backend-Routes) 
 * [Frontend Routes](https://github.com/Naim08/DiscordClone/wiki/Frontend-Routes)
-* [https://github.com/Naim08/DiscordClone/wiki/Sample-State](Sample State)
+* [Sample State](https://github.com/Naim08/DiscordClone/wiki/Sample-State)
