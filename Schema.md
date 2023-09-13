@@ -1,238 +1,205 @@
 # PostgreSQL Database Schema for Discord Clone
 
-## **users**
-| column name       | data type | details                                          |
-|-------------------|-----------|--------------------------------------------------|
-| username          | string    | not null                                         |
-| password_digest   | string    | not null                                         |
-| session_token     | string    | not null                                         |
-| email             | string    | not null                                         |
-| profile_picture   | string    |                                                  |
-| status            | string    |                                                  |
-| created_at        | datetime  | not null                                         |
-| updated_at        | datetime  | not null                                         |
-| color             | string    |                                                  |
 
-**Indexes**
-  - `email` (unique)
-  - `session_token` (unique)
-  - `username` (unique)
+## `active_storage_attachments`
 
+| Column Name | Data Type | Details |
+|---|---|---|
+| `name` | string | not null |
+| `record_type` | string | not null |
+| `record_id` | bigint | not null, indexed |
+| `blob_id` | bigint | not null, indexed |
+| `created_at` | datetime | not null |
 
-  ## Associations
-```ruby
-has_many :active_storage_attachments, as: :record
-has_many :messages, foreign_key: 'author_id'
-has_many :servers, foreign_key: 'owner_id'
-has_many :subscriptions, foreign_key: 'subscriber_id'
-has_many :subscribed_servers, through: :subscriptions, source: :server
-has_many :private_chats_as_user_1, class_name: 'PrivateChat', foreign_key: 'user_1_id'
-has_many :private_chats_as_user_2, class_name: 'PrivateChat', foreign_key: 'user_2_id'
-has_many :friendships_as_friender, class_name: 'Friend', foreign_key: 'friender_id'
-has_many :friendships_as_friendee, class_name: 'Friend', foreign_key: 'friendee_id'
-```
-
-## **channels**
-| column name       | data type | details                                          |
-|-------------------|-----------|--------------------------------------------------|
-| id                | bigint    | not null, primary key, indexed, unique           |
-| channel_name      | string    | not null                                         |
-| server_id         | bigint    | not null                                         |
-| category_name     | string    |                                                  |
-| description       | string    |                                                  |
-| created_at        | datetime  | not null                                         |
-| updated_at        | datetime  | not null                                         |
-
-**Indexes**
-  - `category_name`
-  - `server_id`
-
-**Foreign Keys**
-  - `server_id` references `servers`
-
-### Associations
-```ruby
-belongs_to :server
-has_many :messages
-```
-
-## **friends**
-| column name       | data type | details                                          |
-|-------------------|-----------|--------------------------------------------------|
-| id                | bigint    | not null, primary key, indexed, unique           |
-| friender_id       | bigint    | not null                                         |
-| friendee_id       | bigint    | not null                                         |
-| status            | string    | not null                                         |
-| created_at        | datetime  | not null                                         |
-| updated_at        | datetime  | not null                                         |
-
-**Indexes**
-  - `friendee_id`
-  - `[friender_id, friendee_id]` (unique)
-  - `friender_id`
-
-**Foreign Keys**
-  - `friender_id` references `users`
-  - `friendee_id` references `users`
-
-### Associations
-```ruby
-belongs_to :friender, class_name: 'User'
-belongs_to :friendee, class_name: 'User'
-```
-
-## **messages**
-| column name       | data type | details                                          |
-|-------------------|-----------|--------------------------------------------------|
-| id                | bigint    | not null, primary key, indexed, unique           |
-| author_id         | bigint    | not null                                         |
-| channel_id        | bigint    | not null                                         |
-| body              | text      |                                                  |
-| created_at        | datetime  | not null                                         |
-| updated_at        | datetime  | not null                                         |
-
-**Indexes**
-  - `author_id`
-  - `channel_id`
-
-**Foreign Keys**
-  - `author_id` references `users`
-  - `channel_id` references `channels`
-
-### Associations
-```ruby
-belongs_to :author, class_name: 'User'
-belongs_to :channel
-```
-## **private_chats**
-| column name       | data type | details                                          |
-|-------------------|-----------|--------------------------------------------------|
-| id                | bigint    | not null, primary key, indexed, unique           |
-| user_1_id         | bigint    | not null                                         |
-| user_2_id         | bigint    | not null                                         |
-| created_at        | datetime  | not null                                         |
-| updated_at        | datetime  | not null                                         |
-
-**Indexes**
-  - `[user_1_id, user_2_id]` (unique)
-  - `user_1_id`
-  - `user_2_id`
-
-**Foreign Keys**
-  - `user_1_id` references `users`
-  - `user_2_id` references `users`
-
-### Associations
-```ruby
-belongs_to :user_1, class_name: 'User'
-belongs_to :user_2, class_name: 'User'
-```
-## **servers**
-| column name       | data type | details                                          |
-|-------------------|-----------|--------------------------------------------------|
-| id                | bigint    | not null, primary key, indexed, unique           |
-| server_name       | string    | not null                                         |
-| owner_id          | bigint    | not null                                         |
-| server_image      | string    |                                                  |
-| created_at        | datetime  | not null                                         |
-| updated_at        | datetime  | not null                                         |
-
-**Indexes**
-  - `owner_id`
-  - `server_name`
-
-**Foreign Keys**
-    - `owner_id` references `users`
-
-### Associations
-```ruby
-belongs_to :owner, class_name: 'User'
-has_many :channels
-has_many :subscriptions
-has_many :subscribers, through: :subscriptions, source: :subscriber
-```
-## **subscriptions**
-| column name       | data type | details                                          |
-|-------------------|-----------|--------------------------------------------------|
-| id                | bigint    | not null, primary key, indexed, unique           |
-| subscriber_id     | bigint    | not null                                         |
-| server_id         | bigint    | not null                                         |
-| created_at        | datetime  | not null                                         |
-| updated_at        | datetime  | not null                                         |
-
-**Indexes**
-  - `server_id`
-  - `[subscriber_id, server_id]` (unique)
-  - `subscriber_id`
-
-**Foreign Keys**
-  - `subscriber_id` references `users`
-  - `server_id` references `servers`
-
-### Associations
-```ruby
-belongs_to :subscriber, class_name: 'User'
-belongs_to :server
-```
-
-## **active_storage_attachments**
-| column name    | data type | details                                          |
-|----------------|-----------|--------------------------------------------------|
-| id             | bigint    | not null, primary key, indexed, unique           |
-| name           | string    | not null                                         |
-| record_type    | string    | not null                                         |
-| record_id      | bigint    | not null                                         |
-| blob_id        | bigint    | not null                                         |
-| created_at     | datetime  | not null                                         |
-
-**Indexes**
+- **Associations**:
+  - `belongs_to :blob, class_name: 'ActiveStorageBlob'`
+- **Indexes**:
   - `blob_id`
-  - `[record_type, record_id, name, blob_id]` (unique)
+- **Foreign key**:
+    - `blob_id` references `active_storage_blobs`
 
-**Foreign Keys**
-  - `blob_id` references `active_storage_blobs`
+---
 
-### Associations
-```ruby
-belongs_to :blob, class_name: 'ActiveStorageBlob', foreign_key: 'blob_id'
-belongs_to :record, polymorphic: true
-```
+## `active_storage_blobs`
 
-## **active_storage_blobs**
-| column name     | data type | details                                          |
-|-----------------|-----------|--------------------------------------------------|
-| id              | bigint    | not null, primary key, indexed, unique           |
-| key             | string    | not null                                         |
-| filename        | string    | not null                                         |
-| content_type    | string    |                                                  |
-| metadata        | text      |                                                  |
-| service_name    | string    | not null                                         |
-| byte_size       | bigint    | not null                                         |
-| checksum        | string    |                                                  |
-| created_at      | datetime  | not null                                         |
+| Column Name | Data Type | Details |
+|---|---|---|
+| `key` | string | not null, unique |
+| `filename` | string | not null |
+| `content_type` | string |  |
+| `metadata` | text |  |
+| `service_name` | string | not null |
+| `byte_size` | bigint | not null |
+| `checksum` | string |  |
+| `created_at` | datetime | not null |
 
-**Indexes**
-  - `key` (unique)
+- **Associations**:
+  - `has_many :attachments, class_name: 'ActiveStorageAttachment'`
+  - `has_many :variant_records, class_name: 'ActiveStorageVariantRecord'`
+- **Indexes**:
+  - `key`
 
-### Associations
-```ruby
-has_many :active_storage_attachments, foreign_key: 'blob_id'
-has_many :active_storage_variant_records, foreign_key: 'blob_id'
-```
-## **active_storage_variant_records**
-| column name       | data type | details                                          |
-|-------------------|-----------|--------------------------------------------------|
-| id                | bigint    | not null, primary key, indexed, unique           |
-| blob_id           | bigint    | not null                                         |
-| variation_digest  | string    | not null                                         |
+---
 
-**Indexes**
-  - `blob_id, variation_digest` (unique)
+## `channels`
 
-**Foreign Keys**
-  - `blob_id` references `active_storage_blobs`
+| Column Name | Data Type | Details |
+|---|---|---|
+| `name` | string | not null |
+| `server_id` | bigint | not null, indexed |
+| `channel_type` | string | not null, default: "text" |
+| `description` | string |  |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
 
-### Associations
-```ruby
-belongs_to :blob, class_name: 'ActiveStorageBlob', foreign_key: 'blob_id'
-```
+- **Associations**:
+  - `belongs_to :server`
+  - `has_many :messages`
+- **Indexes**:
+  - `server_id`
+- **Foreign key**:
+    - `server_id` references `servers`
+
+---
+
+## `friend_requests`
+
+| Column Name | Data Type | Details |
+|---|---|---|
+| `sender_id` | bigint | not null, indexed |
+| `receiver_id` | bigint | not null, indexed |
+| `status` | string | not null, default: "pending" |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+
+- **Associations**:
+  - `belongs_to :sender, class_name: 'User'`
+  - `belongs_to :receiver, class_name: 'User'`
+- **Indexes**:
+  - `sender_id`
+  - `receiver_id`
+- **Foreign keys**:
+  - `sender_id` references `users`
+  - `receiver_id` references `users`
+
+---
+
+## `friends`
+
+| Column Name | Data Type | Details |
+|---|---|---|
+| `user1_id` | bigint | not null, indexed |
+| `user2_id` | bigint | not null, indexed |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+
+- **Associations**:
+  - `belongs_to :user1, class_name: 'User'`
+  - `belongs_to :user2, class_name: 'User'`
+- **Indexes**:
+  - `user1_id, user2_id` (composite index)
+  - `user2_id`
+- **Foreign keys**:
+  - `user1_id` references `users`
+  - `user2_id` references `users`
+
+---
+
+## `memberships`
+
+| Column Name | Data Type | Details |
+|---|---|---|
+| `server_id` | bigint | not null, indexed |
+| `member_id` | bigint | not null, indexed |
+| `position` | string | not null, default: "member" |
+| `nickname` | string |  |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+
+- **Associations**:
+  - `belongs_to :server`
+  - `belongs_to :member, class_name: 'User'`
+- **Indexes**:
+  - `server_id, member_id` (composite index)
+  - `member_id`
+- **Foreign keys**:
+  - `server_id` references `servers`
+  - `member_id` references `users`
+
+---
+
+## `messages`
+
+| Column Name | Data Type | Details |
+|---|---|---|
+| `body` | string | not null |
+| `channel_id` | bigint | not null, indexed |
+| `author_id` | bigint | not null, indexed |
+| `status` | string | not null, default: "original" |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+
+- **Associations**:
+  - `belongs_to :channel`
+  - `belongs_to :author, class_name: 'User'`
+- **Indexes**:
+  - `channel_id`
+  - `author_id`
+- **Foreign keys**:
+    - `channel_id` references `channels`
+    - `author_id` references `users`
+
+---
+
+## `servers`
+
+| Column Name | Data Type | Details |
+|---|---|---|
+| `name` | string | not null |
+| `owner_id` | bigint | not null, indexed |
+| `picture_url` | string |  |
+| `invite_link` | string | not null, unique |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+| `first_channel_id` | bigint |  |
+
+- **Associations**:
+  - `belongs_to :owner, class_name: 'User'`
+  - `has_many :channels`
+- **Indexes**:
+  - `owner_id`
+  - `invite_link`
+- **Foreign key**:
+   - `owner_id` references `users`
+---
+
+## `users`
+
+| Column Name | Data Type | Details |
+|---|---|---|
+| `email` | string | not null, unique |
+| `username` | string | not null, unique |
+| `password_digest` | string | not null |
+| `session_token` | string | not null, unique |
+| `online_status` | string | not null, default: "Offline" |
+| `set_online_status` | string | not null, default: "Online" |
+| `custom_status` | string | not null, default: "" |
+| `profile_picture_url` | string | not null, default: "" |
+| `created_at` | datetime | not null |
+| `updated_at` | datetime | not null |
+
+- **Associations**:
+    - `has_many :active_storage_attachments, as: :record`
+    - `has_many :sent_friend_requests, class_name: 'FriendRequest', foreign_key: 'sender_id'`
+    - `has_many :received_friend_requests, class_name: 'FriendRequest', foreign_key: 'receiver_id'`
+    - `has_many :friends_as_user1, class_name: 'Friend', foreign_key: 'user1_id'`
+    - `has_many :friends_as_user2, class_name: 'Friend', foreign_key: 'user2_id'`
+    - `has_many :memberships`
+    - `has_many :joined_servers, through: :memberships, source: :server`
+    - `has_many :owned_servers, class_name: 'Server', foreign_key: 'owner_id'`
+    - `has_many :messages, foreign_key: 'author_id'`
+- **Indexes**:
+  - `email`
+  - `username`
+  - `session_token`
+
