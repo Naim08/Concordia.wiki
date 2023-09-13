@@ -1,6 +1,6 @@
 # PostgreSQL Database Schema for Discord Clone
 
-## **Users**
+## **users**
 | column name       | data type | details                                          |
 |-------------------|-----------|--------------------------------------------------|
 | username          | string    | not null                                         |
@@ -17,6 +17,8 @@
   - `email` (unique)
   - `session_token` (unique)
   - `username` (unique)
+
+
   ## Associations
 ```ruby
 has_many :active_storage_attachments, as: :record
@@ -30,7 +32,7 @@ has_many :friendships_as_friender, class_name: 'Friend', foreign_key: 'friender_
 has_many :friendships_as_friendee, class_name: 'Friend', foreign_key: 'friendee_id'
 ```
 
-## **Channels**
+## **channels**
 | column name       | data type | details                                          |
 |-------------------|-----------|--------------------------------------------------|
 | id                | bigint    | not null, primary key, indexed, unique           |
@@ -45,13 +47,16 @@ has_many :friendships_as_friendee, class_name: 'Friend', foreign_key: 'friendee_
   - `category_name`
   - `server_id`
 
+**Foreign Keys**
+  - `server_id` references `servers`
+
 ### Associations
 ```ruby
 belongs_to :server
 has_many :messages
 ```
 
-## **Friends**
+## **friends**
 | column name       | data type | details                                          |
 |-------------------|-----------|--------------------------------------------------|
 | id                | bigint    | not null, primary key, indexed, unique           |
@@ -66,13 +71,17 @@ has_many :messages
   - `[friender_id, friendee_id]` (unique)
   - `friender_id`
 
+**Foreign Keys**
+  - `friender_id` references `users`
+  - `friendee_id` references `users`
+
 ### Associations
 ```ruby
 belongs_to :friender, class_name: 'User'
 belongs_to :friendee, class_name: 'User'
 ```
 
-## **Messages**
+## **messages**
 | column name       | data type | details                                          |
 |-------------------|-----------|--------------------------------------------------|
 | id                | bigint    | not null, primary key, indexed, unique           |
@@ -86,12 +95,16 @@ belongs_to :friendee, class_name: 'User'
   - `author_id`
   - `channel_id`
 
+**Foreign Keys**
+  - `author_id` references `users`
+  - `channel_id` references `channels`
+
 ### Associations
 ```ruby
 belongs_to :author, class_name: 'User'
 belongs_to :channel
 ```
-## **Private_chats**
+## **private_chats**
 | column name       | data type | details                                          |
 |-------------------|-----------|--------------------------------------------------|
 | id                | bigint    | not null, primary key, indexed, unique           |
@@ -105,12 +118,16 @@ belongs_to :channel
   - `user_1_id`
   - `user_2_id`
 
+**Foreign Keys**
+  - `user_1_id` references `users`
+  - `user_2_id` references `users`
+
 ### Associations
 ```ruby
 belongs_to :user_1, class_name: 'User'
 belongs_to :user_2, class_name: 'User'
 ```
-## **Servers**
+## **servers**
 | column name       | data type | details                                          |
 |-------------------|-----------|--------------------------------------------------|
 | id                | bigint    | not null, primary key, indexed, unique           |
@@ -123,6 +140,10 @@ belongs_to :user_2, class_name: 'User'
 **Indexes**
   - `owner_id`
   - `server_name`
+
+**Foreign Keys**
+    - `owner_id` references `users`
+
 ### Associations
 ```ruby
 belongs_to :owner, class_name: 'User'
@@ -130,7 +151,7 @@ has_many :channels
 has_many :subscriptions
 has_many :subscribers, through: :subscriptions, source: :subscriber
 ```
-## **Subscriptions**
+## **subscriptions**
 | column name       | data type | details                                          |
 |-------------------|-----------|--------------------------------------------------|
 | id                | bigint    | not null, primary key, indexed, unique           |
@@ -144,13 +165,17 @@ has_many :subscribers, through: :subscriptions, source: :subscriber
   - `[subscriber_id, server_id]` (unique)
   - `subscriber_id`
 
+**Foreign Keys**
+  - `subscriber_id` references `users`
+  - `server_id` references `servers`
+
 ### Associations
 ```ruby
 belongs_to :subscriber, class_name: 'User'
 belongs_to :server
 ```
 
-## **Active_Storage_Attachments**
+## **active_storage_attachments**
 | column name    | data type | details                                          |
 |----------------|-----------|--------------------------------------------------|
 | id             | bigint    | not null, primary key, indexed, unique           |
@@ -162,7 +187,10 @@ belongs_to :server
 
 **Indexes**
   - `blob_id`
-  - `record_type, record_id, name, blob_id` (unique)
+  - `[record_type, record_id, name, blob_id]` (unique)
+
+**Foreign Keys**
+  - `blob_id` references `active_storage_blobs`
 
 ### Associations
 ```ruby
@@ -170,7 +198,7 @@ belongs_to :blob, class_name: 'ActiveStorageBlob', foreign_key: 'blob_id'
 belongs_to :record, polymorphic: true
 ```
 
-## **Active_Storage_Blobs**
+## **active_storage_blobs**
 | column name     | data type | details                                          |
 |-----------------|-----------|--------------------------------------------------|
 | id              | bigint    | not null, primary key, indexed, unique           |
@@ -185,21 +213,25 @@ belongs_to :record, polymorphic: true
 
 **Indexes**
   - `key` (unique)
+
 ### Associations
-### `ActiveStorageBlob`
 ```ruby
 has_many :active_storage_attachments, foreign_key: 'blob_id'
 has_many :active_storage_variant_records, foreign_key: 'blob_id'
 ```
-## **Active_Storage_Variant_Records**
+## **active_storage_variant_records**
 | column name       | data type | details                                          |
 |-------------------|-----------|--------------------------------------------------|
 | id                | bigint    | not null, primary key, indexed, unique           |
 | blob_id           | bigint    | not null                                         |
 | variation_digest  | string    | not null                                         |
 
-- **Indexes**
+**Indexes**
   - `blob_id, variation_digest` (unique)
+
+**Foreign Keys**
+  - `blob_id` references `active_storage_blobs`
+
 ### Associations
 ```ruby
 belongs_to :blob, class_name: 'ActiveStorageBlob', foreign_key: 'blob_id'
