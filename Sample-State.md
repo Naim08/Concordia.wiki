@@ -1,102 +1,72 @@
 ```javascript
 {
-    // User related data
-    currentUser: {
-        id: 123,
-        email: 'user@example.com',
-        username: 'sampleUser',
-        profile_picture_url: 'url_to_image',
-        online_status: 'online',
-        custom_status: 'Working on a project'
+  entities: {
+    users: {
+      1: {
+        id: 1,
+        username: 'johnDoe',
+        email: 'john@example.com',
+        avatarUrl: 'https://example.com/avatar1.png',
+      },
+      // ... Other users
     },
-    sessionToken: 'random_token_string',
-
-    // Servers data
     servers: {
-        byId: {
-            '1': {
-                id: 1,
-                name: 'Sample Server 1',
-                owner_id: 123,
-                picture_url: 'url_to_image'
-            },
-            '2': {
-                id: 2,
-                name: 'Sample Server 2',
-                owner_id: 456,
-                picture_url: 'url_to_image_2'
-            }
-            // ... other servers
-        },
-        allIds: [1, 2]
+      5: {
+        id: 5,
+        name: 'MyServer',
+        ownerId: 1,
+      },
+      // ... Other servers
     },
-
-    // Channels data
     channels: {
-        byId: {
-            '1': {
-                id: 1,
-                server_id: 1,
-                name: 'general',
-                channel_type: 'text',
-                description: 'General chat'
-            },
-            '2': {
-                id: 2,
-                server_id: 1,
-                name: 'announcements',
-                channel_type: 'text',
-                description: 'Official announcements'
-            }
-            // ... other channels
-        },
-        allIds: [1, 2]
+      10: {
+        id: 10,
+        name: 'general-chat',
+        serverId: 5,
+      },
+      // ... Other channels
     },
-
-    // Messages data
     messages: {
-        byId: {
-            '1': {
-                id: 1,
-                body: 'Hello, World!',
-                channel_id: 1,
-                author_id: 123,
-                created_at: '2023-09-11T12:00:00Z'
-            },
-            '2': {
-                id: 2,
-                body: 'Hello back!',
-                channel_id: 1,
-                author_id: 456,
-                created_at: '2023-09-11T12:05:00Z'
-            }
-            // ... other messages
-        },
-        allIds: [1, 2]
+      100: {
+        id: 100,
+        content: 'Hello there!',
+        authorId: 1,
+        channelId: 10,
+        timestamp: '2023-09-10T12:00:00Z',
+      },
+      // ... Other messages
     },
-
-    // Direct Messages data
     directMessages: {
-        byId: {
-            '1': {
-                id: 1,
-                body: 'Hey there!',
-                receiver_id: 456,
-                sender_id: 123,
-                created_at: '2023-09-11T12:10:00Z'
-            }
-            // ... other direct messages
-        },
-        allIds: [1]
+      150: {
+        id: 150,
+        content: 'Hi, are you online?',
+        senderId: 1,
+        receiverId: 2,
+        timestamp: '2023-09-10T12:05:00Z',
+      },
+      // ... Other direct messages
     },
-
-    // App UI state (not related to backend, just for UI/UX)
-    ui: {
-        isModalOpen: false,
-        activeServerId: 1,
-        activeChannelId: 1,
-        loading: false,
-        error: null
-    }
+    reactions: {
+      200: {
+        id: 200,
+        type: 'thumb-up',
+        userId: 1,
+        messageId: 100,
+      },
+      // ... Other reactions
+    },
+  },
+  session: {
+    currentUserId: 1,
+    token: 'some_secure_token',
+  },
+  errors: {
+    session: ['Invalid email or password'],
+    // ... Other errors
+  },
+  ui: {
+    modal: 'SIGNUP_MODAL',
+    // ... Other UI states
+  },
 }
 ```
