@@ -1,5 +1,6 @@
 Welcome to the DiscordClone wiki!
 
+[DiscordClone Live Link](https://github.com/Naim08/DiscordClone)
 * [MVP List](https://github.com/Naim08/DiscordClone/wiki/MVP-List)
 * [Schema](https://github.com/Naim08/DiscordClone/wiki/Schema) 
 * [Backend Routes](https://github.com/Naim08/DiscordClone/wiki/Backend-Routes) 
