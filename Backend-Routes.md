@@ -1,70 +1,71 @@
-# API Endpoints
-## Users
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET    | /users   | Returns a list of all users. |
-| GET    | /users/:id | Returns a specific user. |
-| POST   | /users   | Creates a new user. |
-| PUT    | /users/:id | Updates a specific user. |
-| DELETE | /users/:id | Deletes a specific user. |
 
-## Servers
+# Discord Clone Routes
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET    | /servers | Returns a list of all servers. |
-| GET    | /servers/:id | Returns a specific server. |
-| POST   | /servers | Creates a new server. |
-| PUT    | /servers/:id | Updates a specific server. |
-| DELETE | /servers/:id | Deletes a specific server. |
+## HTML
 
-## Memberships
+- **Wildcard Path**: `GET "*path"` - Directs to the frontend index of static pages. Serves as a catch-all for unrecognized routes, letting your React app handle them.
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET    | /servers/:id/memberships | Returns a list of all memberships for a specific server. |
-| GET    | /servers/:id/memberships/:id | Returns a specific membership for a specific server. |
-| POST   | /servers/:id/memberships | Creates a new membership for a specific server. |
-| PUT    | /servers/:id/memberships/:id | Updates a specific membership for a specific server. |
-| DELETE | /servers/:id/memberships/:id | Deletes a specific membership for a specific server. |
+## API Endpoints (Backend)
 
-## Channels
+### Session
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET    | /servers/:id/channels | Returns a list of all channels for a specific server. |
-| GET    | /servers/:id/channels/:id | Returns a specific channel for a specific server. |
-| POST   | /servers/:id/channels | Creates a new channel for a specific server. |
-| PUT    | /servers/:id/channels/:id | Updates a specific channel for a specific server. |
-| DELETE | /servers/:id/channels/:id | Deletes a specific channel for a specific server. |
+- `GET /api/session`: **Show Session** - Retrieve information about the current session.
+- `POST /api/session`: **Create Session** - Start a new session, typically used for user logins.
+- `DELETE /api/session`: **Destroy Session** - End the current session, typically used for user logouts.
 
-## Messages
+### Users
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET    | /channels/:id/messages | Returns a list of all messages for a specific channel. |
-| GET    | /channels/:id/messages/:id | Returns a specific message for a specific channel. |
-| POST   | /channels/:id/messages | Creates a new message for a specific channel. |
-| PUT    | /channels/:id/messages/:id | Updates a specific message for a specific channel. |
-| DELETE | /channels/:id/messages/:id | Deletes a specific message for a specific channel. |
+- `POST /api/users`: **Create User** - Register a new user.
+- `GET /api/users/:id`: **Show User** - Retrieve information for a specific user.
+- `PATCH /api/users/:id`: **Update User** - Update a user's information.
 
-## Friends
+### Servers
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET    | /users/:id/friends | Returns a list of all friends for a specific user. |
-| GET    | /users/:id/friends/:id | Returns a specific friend for a specific user. |
-| POST   | /users/:id/friends | Creates a new friend for a specific user. |
-| PUT    | /users/:id/friends/:id | Updates a specific friend for a specific user. |
-| DELETE | /users/:id/friends/:id | Deletes a specific friend for a specific user. |
+- `GET /api/servers`: **Index Servers** - List all servers.
+- `POST /api/servers`: **Create Server** - Create a new server.
+- `DELETE /api/servers/:server_id`: **Delete Server** - Delete a specific server.
+- `PATCH /api/servers/:server_id`: **Update Server** - Update a specific server's information.
 
-## Friend Requests
+#### Channels of a Server
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET    | /users/:id/friend_requests | Returns a list of all friend requests for a specific user. |
-| GET    | /users/:id/friend_requests/:id | Returns a specific friend request for a specific user. |
-| POST   | /users/:id/friend_requests | Creates a new friend request for a specific user. |
-| PUT    | /users/:id/friend_requests/:id | Updates a specific friend request for a specific user. |
-| DELETE | /users/:id/friend_requests/:id | Deletes a specific friend request for a specific user. |
+- `GET /api/servers/:server_id/channels`: **Index Channels** - List all channels in a server.
+
+#### Memberships of a Server
+
+- `GET /api/servers/:server_id/memberships`: **Index Memberships** - List all memberships in a server.
+
+### Channels
+
+- `POST /api/channels`: **Create Channel** - Create a new channel.
+- `DELETE /api/channels/:channel_id`: **Delete Channel** - Delete a specific channel.
+- `PATCH /api/channels/:channel_id`: **Update Channel** - Update a specific channel's information.
+
+#### Messages of a Channel
+
+- `GET /api/channels/:channel_id/messages`: **Index Messages** - List all messages in a channel.
+
+### Messages
+
+- `POST /api/messages`: **Create Message** - Send a new message.
+- `DELETE /api/messages/:message_id`: **Delete Message** - Delete a specific message.
+- `PATCH /api/messages/:message_id`: **Update Message** - Edit a specific message.
+
+### Friends
+
+- `GET /api/friends`: **Index Friends** - List all friends.
+- `DELETE /api/friends/:friend_id`: **Delete Friend** - Remove a friend.
+
+### Friend Requests
+
+- `GET /api/friend_requests`: **Index Friend Requests** - List all friend requests.
+- `POST /api/friend_requests`: **Create Friend Request** - Send a new friend request.
+- `DELETE /api/friend_requests/:request_id`: **Delete Friend Request** - Delete a friend request.
+- `PATCH /api/friend_requests/:request_id`: **Update Friend Request** - Edit a friend request.
+
+### Memberships
+
+- `POST /api/memberships`: **Create Membership** - Add a new membership.
+- `DELETE /api/memberships/:membership_id`: **Delete Membership** - Remove a membership.
+
+---
