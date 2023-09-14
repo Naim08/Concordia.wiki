@@ -27,13 +27,6 @@
 - `DELETE /api/servers/:server_id`: **Delete Server** - Delete a specific server.
 - `PATCH /api/servers/:server_id`: **Update Server** - Update a specific server's information.
 
-#### Channels of a Server
-
-- `GET /api/servers/:server_id/channels`: **Index Channels** - List all channels in a server.
-
-#### Memberships of a Server
-
-- `GET /api/servers/:server_id/memberships`: **Index Memberships** - List all memberships in a server.
 
 ### Channels
 
@@ -41,9 +34,6 @@
 - `DELETE /api/channels/:channel_id`: **Delete Channel** - Delete a specific channel.
 - `PATCH /api/channels/:channel_id`: **Update Channel** - Update a specific channel's information.
 
-#### Messages of a Channel
-
-- `GET /api/channels/:channel_id/messages`: **Index Messages** - List all messages in a channel.
 
 ### Messages
 
