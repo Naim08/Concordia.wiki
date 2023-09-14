@@ -1,32 +1,64 @@
-## Authentication and Account Management:
+# Discord Clone Frontend Routes (React App)
 
-* `/register`: Registration page for new users.
-* `/login`: Login page for existing users.
-* `/profile`: User profile page, possibly with sub-routes like /profile/edit.
+---
 
-## Dashboard and Main Chat Interface:
+### `/login`
+**Component:** `LoginFormPage`
+**Description:** Displays the login form for users to enter their credentials and access the platform.
 
-* `/dashboard`: Main dashboard displaying user's servers, channels, and active chat.
-* `/servers/:serverId`: Specific server view.
-* `/servers/:serverId/channels/:channelId`: Specific channel within a server.
-* `/directMessages/:userId`: Direct messaging interface for chatting with individual users.
+---
 
-## Server and Channel Management:
+### `/signup`
+**Component:** `SignupFormPage`
+**Description:** Displays the sign-up form for new users to create an account on the platform.
 
-* `/createServer`: Page to create a new server.
-* `/servers/:serverId/edit`: Edit details of a specific server.
-* `/servers/:serverId/createChannel`: Page to create a new channel in a server.
-* `/servers/:serverId/channels/:channelId/edit`: Edit details of a specific channel.
+---
 
-## Friendship Management:
+### `/home`
+**Components:**
+- `ServerBar`
+- `ServerListIcon`
+- `MainSideBar`
+- `Conversations`
+- `CurrentUserDisplay`
+- `FriendsDisplay`
+- `FriendsNavBar`
+- `FriendsAdd`
+- `FriendsBlocked`
+- `FriendsAll`
+  - `FriendListItem`
+- `FriendsOnline`
+  - `FriendListItem`
+- `FriendsPending`
+  - `FriendListItem`
+**Description:** The main landing page after login, showing the server bar, user's list of friends, conversations, and other essential navigation elements.
 
-* `/friends`: List of user's friends.
-* `/friendRequests`: List of pending friend requests.
+---
 
-## Search and Discoverability:
+### `/server/:serverId`
+**Components:**
+- `ServerBar`
+- `ServerListItem`
+- `MainSideBar`
+- `ChannelList`
+  - `ChannelListItem`
+- `CurrentUserMenu`
+**Description:** Shows the specific server's channels, current user menu, and allows navigation between channels. The server is identified by its unique `serverId`.
 
-* `/search`: General search page to find servers, channels, or users.
+---
 
-## Notifications Endpoints:
-
-* `/notifications`: View user's notifications.
+### `/server/:serverId/:channelId`
+**Components:**
+- `ServerBar`
+- `ServerListItem`
+- `MainSideBar`
+- `ChannelList`
+  - `ChannelListItem`
+- `CurrentUserMenu`
+- `MessageDisplay`
+- `MessageNavBar`
+- `MemberList`
+  - `MemberListItem`
+- `MessageList`
+  - `MessageListItem`
+**Description:** Displays a detailed view of a specific channel within a server. Users can see messages, a list of members, and participate in the conversation. Both the server and the channel are identified by their unique IDs (`serverId` and `channelId`, respectively).
